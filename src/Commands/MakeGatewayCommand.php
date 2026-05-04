@@ -35,7 +35,7 @@ class MakeGatewayCommand extends GeneratorCommand
      *
      * @return string
      */
-    protected function getStub()
+    protected function getStub(): string
     {
         return __DIR__ . '/../../stubs/gateway.stub';
     }
@@ -46,7 +46,7 @@ class MakeGatewayCommand extends GeneratorCommand
      * @param  string  $rootNamespace
      * @return string
      */
-    protected function getDefaultNamespace($rootNamespace)
+    protected function getDefaultNamespace($rootNamespace): string
     {
         return $rootNamespace . '\\Gateways';
     }
@@ -56,7 +56,7 @@ class MakeGatewayCommand extends GeneratorCommand
      *
      * @return array
      */
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['name', InputArgument::REQUIRED, 'The name of the gateway class.'],
@@ -69,7 +69,7 @@ class MakeGatewayCommand extends GeneratorCommand
      * @param  string  $name
      * @return string
      */
-    protected function qualifyClass($name)
+    protected function qualifyClass($name): string
     {
         $name = ltrim($name, '\\');
 
@@ -87,7 +87,7 @@ class MakeGatewayCommand extends GeneratorCommand
      * @param  string  $name
      * @return string
      */
-    protected function getPath($name)
+    protected function getPath($name): string
     {
         $name = Str::replaceFirst($this->rootNamespace(), '', $name);
         return app()->basePath('app/' . str_replace('\\', '/', $name) . '.php');
@@ -99,7 +99,7 @@ class MakeGatewayCommand extends GeneratorCommand
      * @param  string  $name
      * @return string
      */
-    protected function buildClass($name)
+    protected function buildClass($name): string
     {
         $stub = file_get_contents($this->getStub());
 
@@ -115,7 +115,7 @@ class MakeGatewayCommand extends GeneratorCommand
      *
      * @return bool|null
      */
-    public function handle()
+    public function handle(): ?bool
     {
         $result = parent::handle();
 

@@ -19,24 +19,24 @@ class MakeValidatorCommand extends GeneratorCommand
 
     protected $nameSpace = '';
 
-    protected function getStub()
+    protected function getStub(): string
     {
         return __DIR__ . '/../../stubs/validator.stub';
     }
 
-    protected function getDefaultNamespace($rootNamespace)
+    protected function getDefaultNamespace($rootNamespace): string
     {
         return $rootNamespace . '\\Validators';
     }
 
-    protected function getArguments()
+    protected function getArguments(): array
     {
         return [
             ['name', InputArgument::REQUIRED, 'The name of the validator class'],
         ];
     }
 
-    protected function getOptions()
+    protected function getOptions(): array
     {
         return [
             ['formRequest', 'f', InputOption::VALUE_NONE, 'Also create a FormRequest class for this validator'],
@@ -44,7 +44,7 @@ class MakeValidatorCommand extends GeneratorCommand
         ];
     }
 
-    protected function replaceClass($stub, $name)
+    protected function replaceClass($stub, $name): array|string
     {
         $class = class_basename($name);
         $stub = str_replace(['{{ class }}', '{{class}}'], $class, $stub);
@@ -53,14 +53,14 @@ class MakeValidatorCommand extends GeneratorCommand
         return $stub;
     }
 
-    protected function buildClass($name)
+    protected function buildClass($name): array|string
     {
         $stub = file_get_contents($this->getStub());
         $this->replaceNamespace($stub, $name);
         return $this->replaceClass($stub, $name);
     }
 
-    protected function replaceNamespace(&$stub, $name)
+    protected function replaceNamespace(&$stub, $name): void
     {
         $this->namespace = Str::beforeLast($name, '\\');
         $stub = str_replace(['{{ namespace }}', '{{namespace}}'], $this->namespace, $stub);
@@ -176,7 +176,7 @@ class MakeValidatorCommand extends GeneratorCommand
     }
 
 
-    protected function generateRulesFromFillables($model)
+    protected function generateRulesFromFillables($model): string
     {
         $casts = $model->getCasts();
 
@@ -231,7 +231,7 @@ class MakeValidatorCommand extends GeneratorCommand
     }
 
 
-    public function handle()
+    public function handle(): void
     {
         parent::handle();
 
@@ -270,7 +270,7 @@ class MakeValidatorCommand extends GeneratorCommand
     /**
      * Verificar si una columna es una clave foránea
      */
-    protected function getForeignKey($foreignKeys, $column)
+    protected function getForeignKey($foreignKeys, $column): ?array
     {
         foreach ($foreignKeys as $foreignKey) {
             if (in_array($column, $foreignKey->getColumns())) {

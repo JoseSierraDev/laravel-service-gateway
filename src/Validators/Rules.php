@@ -125,7 +125,7 @@ trait Rules
     private function getTable($modelClass) : string{
         $model = new $modelClass();
         $table = explode(".",$model->getTable());
-        return end($table);
+        return $model->getConnection()->getName().'.'.end($table);
     }
 
 }
